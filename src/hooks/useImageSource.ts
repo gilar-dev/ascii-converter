@@ -40,7 +40,11 @@ export default function useImageSource() {
       setImage(loaded);
     } catch (err) {
       if (requestId !== requestIdRef.current) return;
-      setError("Could not read this image. Choose another file.");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not read this image. Choose another file."
+      );
     } finally {
       if (requestId === requestIdRef.current) {
         setIsLoading(false);
