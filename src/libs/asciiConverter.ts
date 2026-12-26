@@ -58,6 +58,11 @@ export function adjustChannel(value: number, brightnessOffset: number, contrastF
   return clampByte(contrastFactor * (value + brightnessOffset - 128) + 128);
 }
 
+/**
+ * Get contrast factor from contrast value.
+ * @param contrast contrast setting
+ * @returns contrast factor
+ */
 export function getContrastFactor(contrast: number): number {
   const scaled = (Math.max(-100, Math.min(100, contrast)) / 100) * 255;
   return (259 * (scaled + 255)) / (255 * (259 - scaled));
