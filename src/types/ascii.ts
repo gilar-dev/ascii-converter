@@ -1,13 +1,17 @@
 export type Theme = "light" | "dark";
-
 export type ColorMode = "original" | "monochrome";
+export type CharsetPresetKey = "standard" | "simple" | "binary" | "blocks" | "detailed";
+export type AsciiSettingKeys = keyof AsciiSettings;
 
-export type CharsetPresetKey =
-  | "standard"
-  | "simple"
-  | "binary"
-  | "blocks"
-  | "detailed";
+export interface SourceImage {
+  url: string;
+  name: string;
+  width: number;
+  height: number;
+  size: number;
+  type: string;
+  element: HTMLImageElement;
+}
 
 export interface AsciiSettings {
   columns: number;
@@ -18,14 +22,9 @@ export interface AsciiSettings {
   colorMode: ColorMode;
 }
 
-export interface SourceImage {
-  url: string;
-  name: string;
-  width: number;
-  height: number;
-  size: number;
-  type: string;
-  element: HTMLImageElement;
+export interface AsciiDimensions {
+  columns: number;
+  rows: number;
 }
 
 export interface AsciiCell {

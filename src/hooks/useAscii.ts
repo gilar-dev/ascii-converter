@@ -1,7 +1,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
-import { convertImageToAscii } from "../libs/asciiConverter";
-import type { AsciiResult, AsciiSettings, CharsetPresetKey } from "../types/ascii";
+import type { AsciiResult, AsciiSettings, AsciiSettingKeys, CharsetPresetKey } from "../types/ascii";
 import useImageSource from "./useImageSource";
+import convertImageToAscii from "../libs/asciiConverter";
 
 export const ACCEPTED_IMAGE_TYPES = [
   "image/jpeg",
@@ -38,7 +38,7 @@ export default function useAscii() {
   const [settings, setSettings] = useState<AsciiSettings>(DEFAULT_ASCII_SETTINGS);
   const deferredSettings = useDeferredValue(settings);
 
-  const updateSetting = <K extends keyof AsciiSettings>(key: K, value: AsciiSettings[K]) => {
+  const updateSetting = (key: AsciiSettingKeys, value: AsciiSettings[AsciiSettingKeys]) => {
     setSettings((current) => ({ ...current, [key]: value }));
   };
 
