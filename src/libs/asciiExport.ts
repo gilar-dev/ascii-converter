@@ -99,6 +99,8 @@ export function renderAsciiToCanvas(result: AsciiResult, options: PngExportOptio
   if (!ctx) throw new Error("Unable to initialize 2D canvas for PNG export.");
 
   const { fg, bg } = resolveThemeColors(options.textColor, options.backgroundColor);
+  const exportFont = `${BASE_FONT_SIZE}px ${EXPORT_FONT_FAMILY}`;
+  ctx.font = exportFont;
   const measuredCharWidth = ctx.measureText("M").width || BASE_FONT_SIZE * 0.6;
   const baseLineHeight = measuredCharWidth / CHAR_ASPECT_RATIO;
 
@@ -114,11 +116,11 @@ export function renderAsciiToCanvas(result: AsciiResult, options: PngExportOptio
   canvas.width = Math.max(1, Math.ceil(rawWidth * scale));
   canvas.height = Math.max(1, Math.ceil(rawHeight * scale));
 
-  // Apply scale, font, and baseline to 2D context state.
+  // Apply scale and baseline to 2D context state.
   ctx.scale(scale, scale);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, rawWidth, rawHeight);
-  ctx.font = `${BASE_FONT_SIZE}px ${EXPORT_FONT_FAMILY}`;
+  ctx.font = exportFont;
   ctx.textBaseline = "top";
 
   for (let rowIndex = 0; rowIndex < result.rows.length; rowIndex++) {
@@ -137,7 +139,7 @@ export function renderAsciiToCanvas(result: AsciiResult, options: PngExportOptio
     for (const run of runs) {
       ctx.fillStyle = run.color ?? fg;
       ctx.fillText(run.text, x, y);
-      x += run.text.length * measuredCharWidth;
+      x += ctx.measureText(run.text).width;
     }
   }
 
