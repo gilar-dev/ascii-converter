@@ -34,7 +34,9 @@ export default function useTheme() {
 
     mediaQuery.addEventListener("change", handleSystemChange);
     // Cleanup the event listener on unmount
-    return () => mediaQuery.removeEventListener("change", handleSystemChange);
+    return () => {
+      mediaQuery.removeEventListener("change", handleSystemChange);
+    }
   }, []);
 
   const toggleTheme = () => {

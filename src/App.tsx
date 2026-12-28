@@ -22,13 +22,13 @@ export default function App() {
   } = useAscii();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="flex min-h-screen flex-col bg-canvas text-primary">
       <Header theme={theme} onToggleTheme={toggleTheme} />
 
       <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 lg:flex-row lg:px-8">
         <aside
           aria-label="Image and conversion controls"
-          className="flex w-full shrink-0 flex-col gap-6 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 lg:w-80 lg:p-6"
+          className="flex w-full shrink-0 flex-col gap-6 rounded-lg border border-default bg-surface p-4 lg:w-80 lg:p-6"
         >
           <ImageUploader
             image={image}
@@ -37,7 +37,7 @@ export default function App() {
             onImageSelect={selectImage}
             onImageClear={clearImage}
           />
-          <hr className="border-[var(--border-default)]" />
+          <hr className="border-default" />
           <AsciiController
             settings={settings}
             hasCustomSettings={hasCustomSettings}

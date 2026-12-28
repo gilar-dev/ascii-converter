@@ -3,29 +3,34 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme static {
+  /* Typography */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
 
-  /* Brand & semantic colors (light defaults) */
-  --color-primary: #2563EB;
-  --color-primary-hover: #1D4ED8;
-  --color-on-primary: #FFFFFF;
-  --color-secondary: #64748B;
-  --color-success: #10B981;
-  --color-warning: #F59E0B;
-  --color-danger: #EF4444;
-  --color-danger-text: #B91C1C;
+  /* Brand & semantic colors (light, dark) */
+  --color-primary: light-dark(#2563EB, #3B82F6);
+  --color-primary-hover: light-dark(#1D4ED8, #60A5FA);
+  --color-on-primary: light-dark(#FFFFFF, #0F172A);
+  --color-secondary: light-dark(#64748B, #94A3B8);
+  --color-success: light-dark(#10B981, #34D399);
+  --color-warning: light-dark(#F59E0B, #FBBF24);
+  --color-danger: light-dark(#EF4444, #F87171);
+  --color-danger-text: light-dark(#B91C1C, #F87171);
 
-  /* Surface, border, and text colors (light defaults) */
-  --background-color-canvas: #FFFFFF;
-  --background-color-surface: #F8FAFC;
-  --background-color-muted: #F1F5F9;
-  --border-color-default: #E2E8F0;
-  --text-color-primary: #0F172A;
-  --text-color-secondary: #475569;
-  --text-color-muted: #94A3B8;
+  /* Surface backgrounds (bg-canvas, bg-surface, bg-muted) */
+  --background-color-canvas: light-dark(#FFFFFF, #0F172A);
+  --background-color-surface: light-dark(#F8FAFC, #1E293B);
+  --background-color-muted: light-dark(#F1F5F9, #334155);
 
-  /* Radii */
+  /* Borders (border-default) */
+  --border-color-default: light-dark(#E2E8F0, #334155);
+
+  /* Text colors (text-primary, text-secondary, text-muted) */
+  --text-color-primary: light-dark(#0F172A, #F8FAFC);
+  --text-color-secondary: light-dark(#475569, #CBD5E1);
+  --text-color-muted: light-dark(#94A3B8, #64748B);
+
+  /* Radii (rounded-sm, rounded-md, rounded-lg, rounded-full) */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -39,35 +44,10 @@
 
 :root {
   color-scheme: light;
-
-  /* Legacy aliases for components still referencing unprefixed CSS variables */
-  --bg-canvas: var(--background-color-canvas);
-  --bg-surface: var(--background-color-surface);
-  --bg-muted: var(--background-color-muted);
-  --border-default: var(--border-color-default);
-  --text-primary: var(--text-color-primary);
-  --text-secondary: var(--text-color-secondary);
-  --text-muted: var(--text-color-muted);
 }
 
 .dark {
   color-scheme: dark;
-  --color-primary: #3B82F6;
-  --color-primary-hover: #60A5FA;
-  --color-on-primary: #0F172A;
-  --color-secondary: #94A3B8;
-  --color-success: #34D399;
-  --color-warning: #FBBF24;
-  --color-danger: #F87171;
-  --color-danger-text: #F87171;
-
-  --background-color-canvas: #0F172A;
-  --background-color-surface: #1E293B;
-  --background-color-muted: #334155;
-  --border-color-default: #334155;
-  --text-color-primary: #F8FAFC;
-  --text-color-secondary: #CBD5E1;
-  --text-color-muted: #64748B;
 }
 
 @layer base {
@@ -107,6 +87,16 @@
 }
 
 @layer components {
+  .container-drag-area {
+    @apply flex min-h-44 flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-4 text-center transition-colors;
+    @apply focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary;
+  }
+
+  .image-selection {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-colors;
+    @apply hover:bg-primary-hover active:opacity-90;
+  }
+
   .control-reset-btn {
     @apply inline-flex min-h-11 items-center rounded-sm px-2 text-xs font-medium text-secondary transition-colors;
     @apply enabled:hover:bg-muted enabled:hover:text-primary enabled:active:opacity-80 disabled:opacity-40;
@@ -118,7 +108,7 @@
   }
 
   .control-charset-preview {
-    @apply truncate rounded-sm bg-muted/50 px-2.5 py-1.5 font-mono text-xs text-secondary w-full;
+    @apply w-full truncate rounded-sm px-2.5 py-1.5 font-mono text-xs text-secondary;
   }
 
   .control-mode-btn {

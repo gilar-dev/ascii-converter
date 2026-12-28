@@ -72,16 +72,17 @@ export function downloadAsciiText(result: AsciiResult, sourceName?: string): voi
 }
 
 /**
- * Resolves foreground and background colors for PNG rendering from overrides, active CSS theme tokens, or light defaults.
- * @param textColor Explicit foreground color override; falls back to --text-primary then "#0F172A".
- * @param bgColor Explicit background color override; falls back to --bg-canvas then "#FFFFFF".
+ * Resolves foreground and background colors for PNG rendering from overrides, computed document theme colors, or light defaults.
+ * Reads computed color/backgroundColor instead of raw custom properties so CSS light-dark() resolves for canvas 2D.
+ * @param textColor Explicit foreground color override; falls back to document color then "#0F172A".
+ * @param bgColor Explicit background color override; falls back to document backgroundColor then "#FFFFFF".
  * @returns Resolved color pair ({ fg, bg }) matching the active Light or Dark theme.
  */
 function resolveThemeColors(textColor?: string, bgColor?: string): { fg: string; bg: string } {
   const rootStyles = getComputedStyle(document.documentElement);
-  const fg = textColor || rootStyles.getPropertyValue("--text-primary").trim() || "#0F172A";
-  const bg = bgColor || rootStyles.getPropertyValue("--bg-canvas").trim() || "#FFFFFF";
-  return { fg, bg }
+  const fg = textColor || rootStyles.color.trim() || "#0F172A";
+  const bg = bgColor || rootStyles.backgroundColor.trim() || "#FFFFFF";
+  return { fg, bg };
 }
 
 /**
