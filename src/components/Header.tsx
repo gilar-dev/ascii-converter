@@ -6,15 +6,20 @@ interface HeaderProps {
   onToggleTheme: () => void;
 }
 
+/**
+ * Sticky top application bar displaying the product title, desktop tagline, and theme toggle control.
+ * @param theme Active application theme ("light" or "dark") forwarded to ThemeToggle.
+ * @param onToggleTheme Callback invoked by ThemeToggle to switch and persist the theme.
+ */
 export default function Header({ theme, onToggleTheme }: HeaderProps) {
   return (
-    <header className="border-b border-[var(--border-default)] bg-[var(--bg-canvas)] sticky top-0 z-50">
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-3 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-default bg-canvas">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-8">
         <div className="flex items-baseline gap-3">
-          <h1 className="text-xl font-bold tracking-[-0.02em] text-[var(--text-primary)]">
+          <h1 className="text-xl font-bold tracking-[-0.02em] text-primary">
             ASCII Converter
           </h1>
-          <span className="hidden text-sm text-[var(--text-secondary)] sm:inline">
+          <span className="hidden text-sm text-secondary sm:inline">
             Image to character art workspace
           </span>
         </div>

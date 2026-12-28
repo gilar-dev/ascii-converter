@@ -5,16 +5,22 @@ interface ThemeToggleProps {
   onToggle: () => void;
 }
 
+/**
+ * Toggle button that switches between light and dark themes while displaying the active theme icon and label.
+ * @param theme Current active theme ("light" or "dark") used to render the matching icon, label, and aria-pressed state.
+ * @param onToggle Callback invoked on click to switch and persist the opposite theme.
+ */
 export default function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
   return (
     <button
       type="button"
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={theme === "dark"}
-      className="inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-muted)] active:opacity-85"
+      className="inline-flex min-h-11 items-center gap-2 rounded-md border border-default bg-surface px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-muted active:opacity-85"
       onClick={onToggle}
     >
-      {theme === "dark" ? (
+      {theme === "light" ? (
+        // Light icon (sun)
         <svg
           width="16"
           height="16"
@@ -37,6 +43,7 @@ export default function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
           <path d="m19.07 4.93-1.41 1.41" />
         </svg>
       ) : (
+        // Dark icon (moon)
         <svg
           width="16"
           height="16"
@@ -51,7 +58,7 @@ export default function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
         </svg>
       )}
-      <span>{theme === "dark" ? "Light" : "Dark"}</span>
+      <span>{theme === "light" ? "Light" : "Dark"}</span>
     </button>
   );
 }
